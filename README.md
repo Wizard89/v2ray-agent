@@ -1,14 +1,16 @@
-# Xray-core/sing-box 一键脚本快速安装
+# v2ray-agnet
 
 - [感谢 JetBrains 提供的非商业开源软件开发授权](https://www.jetbrains.com/?from=v2ray-agent)
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
-[![English Version](https://img.shields.io/badge/English-Version-blue)](documents/en/README_EN.md)
+[![English Version](https://img.shields.io/badge/English-Version-blue)](README_EN.md)
 
 - [Cloudflare 优化方案](https://github.com/Wizard89/v2ray-agent/blob/master/documents/optimize_V2Ray.md)
 - [流量中转](https://github.com/Wizard89/v2ray-agent/blob/master/documents/traffic_relay.md)
 - [手动自建教程](https://github.com/Wizard89/v2ray-agent/blob/master/documents/Cloudflare_install_manual.md)
+
+基于 Bash 的 Xray-core / sing-box 安装与管理脚本
 
 * * *
 
@@ -45,34 +47,26 @@
 - 支持BT下载管理、日志管理、域名黑名单管理、核心管理、伪装站点管理、路由规则文件管理
 - [支持自定义证书安装](https://github.com/Wizard89/v2ray-agent/blob/master/documents/install_tls.md)
 
-## 核心
-
-- Xray-core
-- sing-box
-
-## 协议
-
-> 以下均使用TLS，支持多种协议组合
-- VLESS(Reality、Vision(TCP)、WS、gRPC、XHTTP)
-- VMess(TCP、WS、HTTPUpgrade)
-- Trojan(TCP、gRPC)
-- Hysteria2(sing-box)
-- Tuic(sing-box)
-- NaiveProxy(sing-box)
-
 ## 功能
 
-- 支持不同核心之间的配置读取
-- 支持个性化安装单个协议
-- [支持无域名版本的VLESS Reality搭建]
-- [支持多种分流用于解锁（wireguard、IPv6、Socks5、DNS、VMess(ws)、SNI反向代理）]
-- [支持批量添加CDN节点并配合ClashMeta自动优选]
-- 支持普通证书和通配符证书自动申请及更新
-- [支持订阅以及多VPS组合订阅]
-- 支持批量新增端口[仅支持Xray-core]
-- 支持核心的升级以及回退
-- 支持自主更换伪装站点
-- 支持BT下载管理以及域名黑名单管理
+*   **多核心支持:** 支持 Xray-core 和 sing-box，可按需安装单核心或组合使用.
+*   **多协议支持:** 支持 VLESS（TLS、Reality、XHTTP）、VMess、Trojan、Hysteria2、Tuic、NaiveProxy、AnyTLS，以及独立 SOCKS5 入站.
+*   **TLS 与 Reality:** TLS 协议可通过 acme.sh 自动申请和续订证书；Reality 支持无域名部署.
+*   **易于管理:** 提供菜单管理用户、端口、配置、核心版本、日志和证书，并支持二维码及客户端节点信息输出.
+*   **订阅支持:** 生成和管理订阅链接，支持远程订阅配置.
+*   **分流管理:** 提供 WARP/WireGuard（IPv4/IPv6）、IPv6、SOCKS5、DNS、VMess+WS、SNI 反向代理等分流能力，可用于流媒体等场景.
+*   **网络策略管理:** 支持 Hysteria2 端口跳跃、域名黑名单和 BT/P2P 下载限制.
+*   **Docker Reality:** 无需域名即可通过 Docker 部署 VLESS-Reality，支持 Vision、XHTTP 或同时启用两种模式，并提供交互式和命令行参数模式.
+
+## 环境要求
+
+*   **脚本版:** Linux、root 权限，支持 CentOS、Debian、Ubuntu 和 Alpine；支持 amd64/x86_64、arm64/aarch64.
+*   **Docker Reality:** Linux、root 或 sudo 权限，以及正在运行的 Docker；脚本可在交互模式下提示安装 Docker.
+
+## 环境要求
+
+*   **脚本版:** Linux、root 权限，支持 CentOS、Debian、Ubuntu 和 Alpine；支持 amd64/x86_64、arm64/aarch64.
+*   **Docker Reality:** Linux、root 或 sudo 权限，以及正在运行的 Docker；脚本可在交互模式下提示安装 Docker.
 
 ## 快速开始
 

@@ -5,14 +5,21 @@
 - [Thanks to JetBrains for providing non-commercial open source software development authorization](https://www.jetbrains.com/?from=v2ray-agent)
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![English Version](https://img.shields.io/badge/English-Version-blue)](documents/en/README_EN.md)
+[![English Version](https://img.shields.io/badge/English-Version-blue)](README_EN.md)
 
 - [Cloudflare Optimization Solution](https://github.com/Wizard89/v2ray-agent/blob/master/documents/optimize_V2Ray.md)
 - [Traffic Relay](https://github.com/Wizard89/v2ray-agent/blob/master/documents/traffic_relay.md)
 - [manual self-build tutorial](https://github.com/Wizard89/v2ray-agent/blob/master/documents/Cloudflare_install_manual.md)
-- **Please give a ⭐ support**
+
+A Bash-based installation and management script for Xray-core / sing-box.
 
 * * * 
+
+# Notes
+
+- This repository serves only to host and keep the original author's script updated.
+- The script is tested solely for my own personal use.
+- I do not provide maintenance for this script! * * *
 
 # Catalog
 
@@ -41,15 +48,53 @@
 - Support BT download management, log management, domain name blacklist management, core management, camouflage site management
 - [Support custom certificate installation](https://github.com/Wizard89/v2ray-agent/blob/master/documents/install_tls.md)
 
-## Supported installation types
+## Features
 
-- VLESS+TCP+TLS
-- VLESS+TCP+xtls-rprx-direct
-- VLESS+gRPC+TLS [support CDN, IPv6, delay Low]
-- VLESS+WS+TLS [support CDN, IPv6]
-- Trojan+TCP+TLS [**recommended**]
-- Trojan+gRPC+TLS [support CDN, IPv6, low latency]
-- VMess+WS+TLS [support CDN, IPv6]
+*   **Multi-Core Support:** Supports both Xray-core and sing-box; you can install a single core or use them in combination.
+*   **Multi-Protocol Support:** Supports VLESS (TLS, Reality, XHTTP), VMess, Trojan, Hysteria2, Tuic, NaiveProxy, AnyTLS, and standalone SOCKS5 inbound.
+*   **TLS & Reality:** TLS certificates can be automatically requested and renewed via `acme.sh`; Reality supports deployment without a domain name.
+*   **Easy Management:** Provides a menu-driven interface for managing users, ports, configurations, core versions, logs, and certificates. Also generates QR codes and client-ready node configuration details.
+*   **Subscription Support:** Generates and manages subscription links, with support for remote subscription configurations.
+*   **Traffic Routing/Splitting:** Offers routing capabilities for WARP/WireGuard (IPv4/IPv6), IPv6, SOCKS5, DNS, VMess+WS, and SNI-based reverse proxying—useful for scenarios like accessing geo-restricted streaming content.
+*   **Network Policy Management:** Supports Hysteria2 port hopping, domain blacklisting, and management of BitTorrent/P2P traffic. Download restrictions.
+*   **Docker Reality:** Deploy VLESS-Reality via Docker without the need for a domain name. It supports Vision, XHTTP, or both modes simultaneously, and offers both an interactive mode and a command-line argument mode.
+
+## Requirements
+
+*   **Regular installation:** Linux with root privileges; CentOS, Debian, Ubuntu, and Alpine are supported on amd64/x86_64 and arm64/aarch64.
+*   **Docker Reality:** Linux with root or sudo privileges and a running Docker daemon; the script can offer to install Docker interactively.
+
+## Quick Start
+
+### Installation (Script-based)
+
+```
+wget -P /root -N --no-check-certificate "https://raw.githubusercontent.com/Wizard89/v2ray-agent/master/install.sh" && chmod 700 /root/install.sh && /root/install.sh
+```
+
+### Usage
+
+After installation, run the following command to reopen the management menu:
+
+```
+vasma
+```
+
+### Installation (Docker-based)
+
+```
+wget -P /root -N --no-check-certificate "https://raw.githubusercontent.com/Wizard89/v2ray-agent/master/shell/docker_reality.sh" && chmod 700 /root/docker_reality.sh && /root/docker_reality.sh
+```
+
+### Usage
+
+* [Docker Reality Usage Instructions]
+
+After installation, run the following command to reopen the management menu:
+
+```
+vasmad
+```
 
 ## Route recommendation
 
@@ -92,7 +137,7 @@
 - Latest Version [recommended]
 
 ``` 
-bash wget -P/root -N --no-check-certificate "https://raw.githubusercontent.com/Wizard89/v2ray-agent/master/shell/install_en.sh" && mv /root/install_en.sh /root/install.sh && chmod 700 /root/install.sh &&/root/install.sh
+wget -P/root -N --no-check-certificate "https://raw.githubusercontent.com/Wizard89/v2ray-agent/master/shell/install_en.sh" && mv /root/install_en.sh /root/install.sh && chmod 700 /root/install.sh &&/root/install.sh
 ``` 
 
 
