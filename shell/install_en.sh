@@ -4548,6 +4548,7 @@ initSingBoxPort() {
 
 #Initialize Xray configuration file
 initXrayConfig() {
+    coreInstallType=1
     echo "port:${port}"
     echoContent skyBlue "\nProgress$2/${totalProgress}: Initializing Xray configuration"
     echo
@@ -4655,7 +4656,7 @@ EOF
 EOF
     # VLESS_TCP_TLS_Vision
     # VLESS_TCP_TLS_Vision
-    local fallbacksList='{"dest":31300,"xver":1},{"alpn":"h2","dest":31302,"xver":1}'
+    local fallbacksList='{"dest":31300,"xver":1},{"alpn":"h2","dest":31296,"xver":1}'
 
     # trojan
     if echo "${selectCustomInstallType}" | grep -q ",4," || [[ "$1" == "all" ]]; then
@@ -4781,6 +4782,35 @@ EOF
         buildXrayXHTTPTLSConfig "${xHTTPTLSPort}" "${domain}" "${customPath}" "$(initXrayClients 14)" | jq . >"${configPath}14_VLESS_XHTTP_TLS_inbounds.json"
     elif [[ -z "$3" ]]; then
         rm /etc/v2ray-agent/xray/conf/14_VLESS_XHTTP_TLS_inbounds.json >/dev/null 2>&1
+    fi
+
+    if echo "${selectCustomInstallType}" | grep -q ",6,"; then
+        initHysteriaPort
+        initHysteria2Network
+        cat <<EOF >/etc/v2ray-agent/xray/conf/06_hysteria2_inbounds.json
+{
+  "inbounds": [{
+    "listen": "::",
+    "port": ${hysteriaPort},
+    "protocol": "hysteria",
+    "settings": {
+      "version": 2,
+      "users": $(initXrayClients 6)
+    },
+    "streamSettings": {
+      "network": "hysteria",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "${domain:-${currentHost}}",
+        "certificates": [{"certificateFile": "/etc/v2ray-agent/tls/${domain:-${currentHost}}.crt", "keyFile": "/etc/v2ray-agent/tls/${domain:-${currentHost}}.key"}]
+      },
+      "hysteriaSettings": {"version": 2}
+    }
+  }]
+}
+EOF
+    elif [[ -z "$3" ]]; then
+        rm -f /etc/v2ray-agent/xray/conf/06_hysteria2_inbounds.json
     fi
 
     if echo "${selectCustomInstallType}" | grep -q ",3," || [[ "$1" == "all" ]]; then
@@ -10463,7 +10493,7 @@ customXrayInstall() {
         installXrayService 8
         initXrayConfig custom 9
         cleanUp singBoxDel
-        if xraySelectionNeedsNginx "${selectCustomInstallType}"; then
+        if xraySelectionNeedsCertificate "${selectCustomInstallType}"; then
             installCronTLS 10
         fi
 
@@ -12069,7 +12099,7 @@ menu() {
     cd "$HOME" || exit
     echoContent red "\n=============================================================="
     echoContent green "Author: wizard89"
-    echoContent green " Current version: v3.3.31"
+    echoContent green " Current version: v3.3.32"
     echoContent green "Github：https://github.com/wizard89/v2ray-agent"
     echoContent green "Description: 8-in-1 coexistence script\c"
     showInstallStatus
