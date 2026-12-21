@@ -581,7 +581,8 @@ readAcmeTLS() {
 
 # 读取默认自定义端口
 readCustomPort() {
-    if [[ -n "${configPath}" && -z "${realityStatus}" && "${coreInstallType}" == "1" ]]; then
+    if [[ -n "${configPath}" && -n "${frontingType}" && -z "${realityStatus}" && "${coreInstallType}" == "1" ]] &&
+        [[ -f "${configPath}${frontingType}.json" ]]; then
         local port=
         port=$(jq -r .inbounds[0].port "${configPath}${frontingType}.json")
         if [[ "${port}" != "443" ]]; then
@@ -4574,6 +4575,8 @@ initSingBoxPort() {
 # 初始化Xray 配置文件
 initXrayConfig() {
     coreInstallType=1
+    configPath=/etc/v2ray-agent/xray/conf/
+    mkdir -p "${configPath}"
     echo port:${port}
     echoContent skyBlue "\n进度 $2/${totalProgress} : 初始化Xray配置"
     echo
@@ -6736,11 +6739,11 @@ addCorePort() {
 
         if [[ -n "${newPort}" ]]; then
 
+            while read -r port; do
                 port=$((10#${port}))
                 rm -f "${configPath}02_dokodemodoor_inbounds_${port}.json" \
                     "${configPath}02_dokodemodoor_inbounds_${port}_default.json" \
                     "${configPath}02_dokodemodoor_inbounds_hysteria_${port}.json"
-                rm -rf "$(find ${configPath}* | grep "${port}")"
 
                 local fileName=
                 local hysteriaFileName=
@@ -12168,7 +12171,7 @@ menu() {
 	echoContent red "\n=============================================================="
 	echoContent green "原作者：mack-a"
 	echoContent green "作者：Wizard89"
-	echoContent green "当前版本：v3.3.32"
+	echoContent green "当前版本：v3.3.33"
 	echoContent green "Github：https://github.com/Wizard89/v2ray-agent"
 	echoContent green "描述：八合一共存脚本\c"
     showInstallStatus
