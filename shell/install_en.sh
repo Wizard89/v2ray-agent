@@ -11119,7 +11119,8 @@ customXrayInstall() {
         # that are not part of the new selection.
         initXrayConfig custom 9 || return 1
         if ! [[ "${selectCustomInstallType}" == *,6,* && -f /etc/v2ray-agent/sing-box/conf/config.json ]]; then
-        cleanUp singBoxDel || return 1
+            cleanUp singBoxDel || return 1
+        fi
         if xraySelectionNeedsCertificate "${selectCustomInstallType}"; then
             installCronTLS 10
         fi
