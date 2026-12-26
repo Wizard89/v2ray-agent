@@ -10009,7 +10009,6 @@ socks5OutboundTransaction() (
             completedEN='Route deleted'
         fi
         ;;
-    socks5OutboundS
     socks5OutboundSetDefault)
         if [[ -n "$2" ]]; then
             completedCN='全局默认出站设置完成'
